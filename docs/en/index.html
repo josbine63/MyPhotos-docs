@@ -376,6 +376,113 @@
                 padding-left: 50px;
             }
         }
+
+        /* Défilement doux vers les articles et sections */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Laisse la place à la barre de navigation collante */
+        section[id],
+        .guide-article {
+            scroll-margin-top: 90px;
+        }
+
+        /* Bandeau de la suite MyApps, au début de la page */
+        .suite-banner {
+            display: flex;
+            width: fit-content;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 18px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 0.9rem;
+        }
+
+        .suite-banner a {
+            color: white;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* Cartes cliquables : elles mènent à l'article du guide correspondant */
+        a.feature-card {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        a.feature-card:hover,
+        a.feature-card:focus-visible {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        a.feature-card:hover h3,
+        a.feature-card:focus-visible h3 {
+            color: #764ba2;
+        }
+
+        a.feature-card:focus-visible {
+            outline: 2px solid #764ba2;
+            outline-offset: 2px;
+        }
+
+        /* Articles du guide des fonctionnalités */
+        .guide-articles {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .guide-article {
+            background: #f7fafc;
+            padding: 24px;
+            border-radius: 12px;
+        }
+
+        .guide-article h3 {
+            margin-top: 0;
+        }
+
+        .guide-article ul,
+        .guide-article ol {
+            margin: 0 0 16px 24px;
+            color: #4a5568;
+        }
+
+        .guide-article li {
+            margin-bottom: 6px;
+        }
+
+        .guide-article a {
+            color: #764ba2;
+        }
+
+        .guide-article > :last-child {
+            margin-bottom: 0;
+        }
+
+        /* Article atteint depuis une carte : brève mise en évidence */
+        .guide-article:target {
+            animation: guide-highlight 1.6s ease-out;
+        }
+
+        @keyframes guide-highlight {
+            from { box-shadow: 0 0 0 3px #764ba2; }
+            to { box-shadow: none; }
+        }
     </style>
 </head>
 <body>
@@ -387,6 +494,7 @@
             </a>
             <div class="nav-links">
                 <a href="#features">Features</a>
+                <a href="#feature-guide">Feature Guide</a>
                 <a href="#guide">Guide</a>
                 <a href="#architecture">Architecture</a>
                 <a href="#faq">FAQ</a>
@@ -396,6 +504,7 @@
     </nav>
 
     <header>
+        <p class="suite-banner"><span>MyPhotos is part of the <strong>MyApps</strong> suite.</span> <a href="https://josbine63.github.io/MyApps-docs/">See the documentation for all MyApps apps →</a></p>
         <img src="../app-icon.jpg" alt="MyPhotos" class="header-icon">
         <h1>MyPhotos</h1>
         <p class="tagline">Manage your iCloud shared albums with ease</p>
@@ -433,26 +542,68 @@
         <section id="features">
             <h2>Features</h2>
             <div class="features-grid">
-                <div class="feature-card blue">
+                <a class="feature-card blue" href="#copy">
                     <div class="icon">📥</div>
                     <h3>Copy Shared Albums</h3>
                     <p>Copy photos and videos from iCloud shared albums to your local library with automatic duplicate detection.</p>
-                </div>
-                <div class="feature-card orange">
+                </a>
+                <a class="feature-card orange" href="#find-duplicates">
                     <div class="icon">🔍</div>
                     <h3>Find Duplicates</h3>
                     <p>Scan your library to find duplicate photos using a perceptual hash algorithm (256 bits).</p>
-                </div>
-                <div class="feature-card red">
+                </a>
+                <a class="feature-card red" href="#remove-duplicates">
                     <div class="icon">🗑️</div>
                     <h3>Remove Duplicates</h3>
                     <p>Merge duplicate groups by keeping a single copy across all affected albums.</p>
-                </div>
-                <div class="feature-card green">
+                </a>
+                <a class="feature-card green" href="#auto-sync">
                     <div class="icon">🔄</div>
                     <h3>Auto Sync</h3>
                     <p>Monitor shared albums and automatically copy new photos every 30 seconds.</p>
-                </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Guide des fonctionnalités : un article par carte -->
+        <section id="feature-guide">
+            <h2>Feature Guide</h2>
+            <p>Click a feature card to jump straight to its article. Copying shared albums is detailed in the <a href="#copy">next section</a>.</p>
+            <div class="guide-articles">
+
+                <article class="guide-article" id="find-duplicates">
+                    <h3>🔍 Find Duplicates</h3>
+                    <p>On the home screen, choose <strong>Find Duplicates</strong> (Rechercher les doublons), then click <strong>Analyze</strong>. The progress shows how many photos have been analyzed.</p>
+                    <ul>
+                        <li><strong>Results</strong> - The groups of similar photos found, with their dimensions and the albums they're in</li>
+                        <li><strong>Merge</strong> - For a group: a single copy is kept and added to every album that held a duplicate; the redundant copies are deleted</li>
+                        <li><strong>Merge all</strong> - Merges every group, after confirmation</li>
+                        <li><strong>New search</strong> - Runs the analysis again</li>
+                    </ul>
+                    <p>Detection uses the <a href="#architecture">perceptual hash</a> described below.</p>
+                </article>
+
+                <article class="guide-article" id="remove-duplicates">
+                    <h3>🗑️ Remove Duplicates</h3>
+                    <p>On the home screen, choose <strong>Remove Duplicates</strong> (Éliminer les doublons), then:</p>
+                    <ol>
+                        <li><strong>Source to analyze</strong> - Photo library (all your photos), Local albums (albums created locally) or Shared albums (iCloud shared albums)</li>
+                        <li><strong>Deletion mode</strong> - <strong>Continuous</strong> removes all duplicates automatically; <strong>Group by group</strong> asks you to confirm each group</li>
+                    </ol>
+                    <p>For each group, a single photo is kept and added to every album that held a duplicate. When done, the app shows the groups processed, photos deleted and albums updated. macOS asks you to confirm deletions; deleted photos go to the Recently Deleted album in Photos.</p>
+                </article>
+
+                <article class="guide-article" id="auto-sync">
+                    <h3>🔄 Auto Sync</h3>
+                    <p>On the home screen, choose <strong>Auto Sync</strong> (Synchronisation automatique), then check the <strong>albums to monitor</strong> (Select all / Deselect all buttons).</p>
+                    <ul>
+                        <li><strong>Initial sync</strong> - Immediately copies the photos of the monitored albums to the local library, skipping duplicates</li>
+                        <li><strong>Check every 30 seconds</strong> - New photos in monitored albums are copied automatically, without duplicates</li>
+                        <li><strong>Check now</strong> - Runs a check right away; the time of the last check is shown</li>
+                        <li><strong>Events</strong> and <strong>Logs</strong> - Sync history, with a Clear button</li>
+                    </ul>
+                    <p>Sync runs while the app is open.</p>
+                </article>
             </div>
         </section>
 

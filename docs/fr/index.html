@@ -376,6 +376,113 @@
                 padding-left: 50px;
             }
         }
+
+        /* Défilement doux vers les articles et sections */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Laisse la place à la barre de navigation collante */
+        section[id],
+        .guide-article {
+            scroll-margin-top: 90px;
+        }
+
+        /* Bandeau de la suite MyApps, au début de la page */
+        .suite-banner {
+            display: flex;
+            width: fit-content;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 18px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 0.9rem;
+        }
+
+        .suite-banner a {
+            color: white;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* Cartes cliquables : elles mènent à l'article du guide correspondant */
+        a.feature-card {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        a.feature-card:hover,
+        a.feature-card:focus-visible {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        a.feature-card:hover h3,
+        a.feature-card:focus-visible h3 {
+            color: #764ba2;
+        }
+
+        a.feature-card:focus-visible {
+            outline: 2px solid #764ba2;
+            outline-offset: 2px;
+        }
+
+        /* Articles du guide des fonctionnalités */
+        .guide-articles {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .guide-article {
+            background: #f7fafc;
+            padding: 24px;
+            border-radius: 12px;
+        }
+
+        .guide-article h3 {
+            margin-top: 0;
+        }
+
+        .guide-article ul,
+        .guide-article ol {
+            margin: 0 0 16px 24px;
+            color: #4a5568;
+        }
+
+        .guide-article li {
+            margin-bottom: 6px;
+        }
+
+        .guide-article a {
+            color: #764ba2;
+        }
+
+        .guide-article > :last-child {
+            margin-bottom: 0;
+        }
+
+        /* Article atteint depuis une carte : brève mise en évidence */
+        .guide-article:target {
+            animation: guide-highlight 1.6s ease-out;
+        }
+
+        @keyframes guide-highlight {
+            from { box-shadow: 0 0 0 3px #764ba2; }
+            to { box-shadow: none; }
+        }
     </style>
 </head>
 <body>
@@ -387,6 +494,7 @@
             </a>
             <div class="nav-links">
                 <a href="#fonctionnalites">Fonctionnalités</a>
+                <a href="#guide-fonctionnalites">Guide des fonctionnalités</a>
                 <a href="#guide">Guide</a>
                 <a href="#architecture">Architecture</a>
                 <a href="#faq">FAQ</a>
@@ -396,6 +504,7 @@
     </nav>
 
     <header>
+        <p class="suite-banner"><span>MyPhotos fait partie de la suite <strong>MyApps</strong>.</span> <a href="https://josbine63.github.io/MyApps-docs/">Voir la documentation de toutes les apps MyApps →</a></p>
         <img src="../app-icon.jpg" alt="MyPhotos" class="header-icon">
         <h1>MyPhotos</h1>
         <p class="tagline">Gérez vos albums partagés iCloud en toute simplicité</p>
@@ -433,26 +542,68 @@
         <section id="fonctionnalites">
             <h2>Fonctionnalités</h2>
             <div class="features-grid">
-                <div class="feature-card blue">
+                <a class="feature-card blue" href="#copie">
                     <div class="icon">📥</div>
                     <h3>Copier les albums partagés</h3>
                     <p>Copiez les photos et vidéos des albums partagés iCloud vers votre bibliothèque locale avec détection automatique des doublons.</p>
-                </div>
-                <div class="feature-card orange">
+                </a>
+                <a class="feature-card orange" href="#rechercher-doublons">
                     <div class="icon">🔍</div>
                     <h3>Rechercher les doublons</h3>
                     <p>Analysez votre bibliothèque pour trouver les photos en double grâce à un algorithme de hash perceptuel (256 bits).</p>
-                </div>
-                <div class="feature-card red">
+                </a>
+                <a class="feature-card red" href="#eliminer-doublons">
                     <div class="icon">🗑️</div>
                     <h3>Éliminer les doublons</h3>
                     <p>Fusionnez les groupes de doublons en gardant une seule copie dans tous les albums concernés.</p>
-                </div>
-                <div class="feature-card green">
+                </a>
+                <a class="feature-card green" href="#synchronisation-auto">
                     <div class="icon">🔄</div>
                     <h3>Synchronisation automatique</h3>
                     <p>Surveillez les albums partagés et copiez automatiquement les nouvelles photos toutes les 30 secondes.</p>
-                </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Guide des fonctionnalités : un article par carte -->
+        <section id="guide-fonctionnalites">
+            <h2>Guide des fonctionnalités</h2>
+            <p>Cliquez sur une carte de fonctionnalité pour arriver directement à son article. La copie d'albums partagés est détaillée dans la <a href="#copie">section suivante</a>.</p>
+            <div class="guide-articles">
+
+                <article class="guide-article" id="rechercher-doublons">
+                    <h3>🔍 Rechercher les doublons</h3>
+                    <p>Sur l'écran d'accueil, choisissez <strong>Rechercher les doublons</strong>, puis cliquez sur <strong>Analyser</strong>. La progression indique le nombre de photos analysées.</p>
+                    <ul>
+                        <li><strong>Résultat</strong> - Les groupes de photos similaires trouvés, avec leurs dimensions et les albums où elles se trouvent</li>
+                        <li><strong>Fusionner</strong> - Pour un groupe: une seule copie est gardée et ajoutée à tous les albums où se trouvaient les doublons; les copies redondantes sont supprimées</li>
+                        <li><strong>Fusionner tout</strong> - Applique la fusion à tous les groupes, après confirmation</li>
+                        <li><strong>Nouvelle recherche</strong> - Relance l'analyse</li>
+                    </ul>
+                    <p>La détection utilise le <a href="#architecture">hash perceptuel</a> décrit plus bas.</p>
+                </article>
+
+                <article class="guide-article" id="eliminer-doublons">
+                    <h3>🗑️ Éliminer les doublons</h3>
+                    <p>Sur l'écran d'accueil, choisissez <strong>Éliminer les doublons</strong>, puis:</p>
+                    <ol>
+                        <li><strong>Source à analyser</strong> - Photothèque (toutes vos photos), Albums locaux (vos albums créés localement) ou Albums partagés (albums partagés iCloud)</li>
+                        <li><strong>Mode de suppression</strong> - <strong>Sans interruption</strong> supprime tous les doublons automatiquement; <strong>Groupe par groupe</strong> demande votre confirmation pour chaque groupe</li>
+                    </ol>
+                    <p>Pour chaque groupe, une seule photo est conservée et ajoutée à tous les albums où se trouvaient les doublons. À la fin, l'app indique les groupes traités, les photos supprimées et les albums mis à jour. macOS demande de confirmer les suppressions; les photos supprimées vont dans l'album Supprimés récemment de Photos.</p>
+                </article>
+
+                <article class="guide-article" id="synchronisation-auto">
+                    <h3>🔄 Synchronisation automatique</h3>
+                    <p>Sur l'écran d'accueil, choisissez <strong>Synchronisation automatique</strong>, puis cochez les <strong>albums à surveiller</strong> (boutons Tout sélectionner / Tout désélectionner).</p>
+                    <ul>
+                        <li><strong>Sync initiale</strong> - Copie tout de suite les photos des albums surveillés vers la bibliothèque locale, en évitant les doublons</li>
+                        <li><strong>Vérification toutes les 30 secondes</strong> - Les nouvelles photos des albums surveillés sont copiées automatiquement, sans doublons</li>
+                        <li><strong>Vérifier maintenant</strong> - Lance une vérification immédiate; l'heure de la dernière vérification est affichée</li>
+                        <li><strong>Événements</strong> et <strong>Logs</strong> - Historique de la synchronisation, avec un bouton Effacer</li>
+                    </ul>
+                    <p>La synchronisation fonctionne tant que l'app est ouverte.</p>
+                </article>
             </div>
         </section>
 
