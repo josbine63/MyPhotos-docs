@@ -1,152 +1,280 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MyPhotos - Documentation</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-            padding: 20px;
-        }
-
-        .container {
-            background: white;
-            border-radius: 24px;
-            padding: 50px 40px;
-            max-width: 480px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-        }
-
-        .app-icon {
-            width: 120px;
-            height: 120px;
-            border-radius: 24px;
-            margin-bottom: 24px;
-            margin-left: auto;
-            margin-right: auto;
-            object-fit: cover;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            color: #667eea;
-            margin-bottom: 8px;
-            font-weight: 700;
-        }
-
-        .tagline {
-            color: #4a5568;
-            font-size: 1.1rem;
-            margin-bottom: 40px;
-        }
-
-        .language-prompt {
-            color: #718096;
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-        }
-
-        .language-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .lang-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 16px 24px;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            background: white;
-            color: #2d3748;
-            font-size: 1.1rem;
-            font-weight: 500;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .lang-btn:hover {
-            border-color: #667eea;
-            background: #f7fafc;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
-        }
-
-        .lang-btn .flag {
-            font-size: 1.5rem;
-        }
-
-        .footer {
-            margin-top: 40px;
-            color: #a0aec0;
-            font-size: 0.85rem;
-        }
-
-        /* Bandeau de la suite MyApps */
-        .suite-banner {
-            display: inline-block;
-            margin-bottom: 28px;
-            padding: 8px 16px;
-            border: 1px solid #e2e8f0;
-            border-radius: 999px;
-            color: #718096;
-            font-size: 0.85rem;
-            line-height: 1.5;
-        }
-
-        .suite-banner a {
-            color: inherit;
-            font-weight: 600;
-        }
-    </style>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <p class="suite-banner">MyPhotos fait partie de la suite <a href="https://josbine63.github.io/MyApps-docs/">MyApps</a></p>
-        <img src="app-icon.jpg" alt="MyPhotos" class="app-icon">
-        <h1>MyPhotos</h1>
-        <p class="tagline">Manage your iCloud shared albums</p>
-
-        <p class="language-prompt">Choose your language / Choisissez votre langue</p>
-
-        <div class="language-buttons">
-            <a href="en/" class="lang-btn" onclick="localStorage.setItem('myphotos-lang', 'en')">
-                <span class="flag">🇬🇧</span>
-                <span>English</span>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="images/favicon.png" alt="MyPhotos" class="logo-icon">
+                <span>MyPhotos</span>
             </a>
-            <a href="fr/" class="lang-btn" onclick="localStorage.setItem('myphotos-lang', 'fr')">
-                <span class="flag">🇫🇷</span>
-                <span>Français</span>
-            </a>
+            <p class="suite-banner">MyPhotos fait partie de la suite <a href="https://josbine63.github.io/MyApps-docs/">MyApps</a></p>
+            <div class="nav-lang">
+                <a href="index.html" class="active">FR</a>
+                <span>|</span>
+                <a href="en/index.html">EN</a>
+            </div>
         </div>
+    </nav>
 
-        <p class="footer">Your preference will be saved for future visits</p>
-    </div>
+    <header class="hero">
+        <div class="hero-content">
+            <img src="images/favicon.png" alt="MyPhotos" class="hero-icon">
+            <h1>MyPhotos</h1>
+            <p class="hero-subtitle">Gérez vos albums partagés iCloud en toute simplicité</p>
+            <p class="hero-description">
+                MyPhotos est une application macOS conçue pour gérer vos albums photos partagés iCloud. Elle offre des fonctionnalités avancées pour copier, synchroniser et gérer les doublons dans votre bibliothèque Photos.
+            </p>
+            <div class="hero-badges">
+                <span class="badge">macOS</span>
+                <span class="badge">iCloud</span>
+                <span class="badge">Sync Auto</span>
+            </div>
+        </div>
+    </header>
 
-    <script>
-        // Redirect to saved language preference
-        const savedLang = localStorage.getItem('myphotos-lang');
-        if (savedLang) {
-            window.location.href = savedLang + '/';
-        }
-    </script>
+    <main>
+        <section id="features" class="section">
+            <div class="container">
+                <h2>Fonctionnalités</h2>
+
+                <div class="features-grid">
+                    <a class="feature-card" href="#copie">
+                        <div class="feature-icon">📥</div>
+                        <h3>Copier les albums partagés</h3>
+                        <p>Copiez les photos et vidéos des albums partagés iCloud vers votre bibliothèque locale avec détection automatique des doublons.</p>
+                    </a>
+
+                    <a class="feature-card" href="#rechercher-doublons">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Rechercher les doublons</h3>
+                        <p>Analysez votre bibliothèque pour trouver les photos en double grâce à un algorithme de hash perceptuel (256 bits).</p>
+                    </a>
+
+                    <a class="feature-card" href="#eliminer-doublons">
+                        <div class="feature-icon">🗑️</div>
+                        <h3>Éliminer les doublons</h3>
+                        <p>Fusionnez les groupes de doublons en gardant une seule copie dans tous les albums concernés.</p>
+                    </a>
+
+                    <a class="feature-card" href="#synchronisation-auto">
+                        <div class="feature-icon">🔄</div>
+                        <h3>Synchronisation automatique</h3>
+                        <p>Surveillez les albums partagés et copiez automatiquement les nouvelles photos toutes les 30 secondes.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="guide" class="section section-alt">
+            <div class="container">
+                <h2>Guide d'utilisation</h2>
+
+                <div class="guide-content">
+                    <article class="guide-article" id="getting-started">
+                        <h3>🚀 Premiers pas</h3>
+                        <ol>
+                        <li><strong>Installation</strong> - Clonez le dépôt GitHub et ouvrez le projet dans Xcode 15 ou supérieur.</li>
+                        <li><strong>Configuration des permissions</strong> - Au premier lancement, autorisez l'accès à votre bibliothèque Photos dans la boîte de dialogue.</li>
+                        <li><strong>Sélectionnez des albums</strong> - Choisissez une fonctionnalité sur l'écran d'accueil, puis sélectionnez les albums à traiter.</li>
+                        <li><strong>Lancez l'opération</strong> - Cliquez sur le bouton d'action et suivez la progression en temps réel.</li>
+                        </ol>
+                        <p><strong>Configuration Info.plist</strong></p>
+                        <p>L'application nécessite les clés suivantes dans Info.plist :</p>
+                        <pre>&lt;key&gt;NSPhotoLibraryUsageDescription&lt;/key&gt;
+&lt;string&gt;MyPhotos a besoin d'accéder à votre bibliothèque
+Photos pour copier les albums partagés.&lt;/string&gt;
+
+&lt;key&gt;NSPhotoLibraryAddUsageDescription&lt;/key&gt;
+&lt;string&gt;MyPhotos a besoin d'ajouter des photos à votre
+bibliothèque locale.&lt;/string&gt;</pre>
+                    </article>
+
+                    <article class="guide-article" id="copie">
+                        <h3>📥 Copie d'albums partagés</h3>
+                        <p>
+                        Cette fonctionnalité permet de copier les photos et vidéos des albums partagés iCloud
+                        vers votre bibliothèque Photos locale. Les albums partagés sont des albums que vous
+                        partagez avec d'autres utilisateurs iCloud ou qui ont été partagés avec vous.
+                        </p>
+                        <p><strong>Modes de copie</strong></p>
+                        <ul>
+                        <li>⚡ <strong>Sans interruption</strong> - Copie tous les albums sélectionnés sans pause entre chaque album.</li>
+                        <li>✋ <strong>Avec confirmation</strong> - Demande une confirmation avant de commencer la copie de chaque album.</li>
+                        </ul>
+                        <p><strong>Détection des doublons</strong></p>
+                        <p>Lors de la copie, l'application détecte automatiquement les doublons en utilisant :</p>
+                        <ul>
+                        <li>La date de création et les dimensions de l'image</li>
+                        <li>Un algorithme de hash perceptuel (16×16 = 256 bits)</li>
+                        <li>Une tolérance de 5% sur la distance de Hamming</li>
+                        <li>Une tolérance de ±2 secondes sur la date et ±1 pixel sur les dimensions</li>
+                        </ul>
+                    </article>
+
+                    <article class="guide-article" id="rechercher-doublons">
+                        <h3>🔍 Rechercher les doublons</h3>
+                        <p>Sur l'écran d'accueil, choisissez <strong>Rechercher les doublons</strong>, puis cliquez sur <strong>Analyser</strong>. La progression indique le nombre de photos analysées.</p>
+                        <ul>
+                        <li><strong>Résultat</strong> - Les groupes de photos similaires trouvés, avec leurs dimensions et les albums où elles se trouvent</li>
+                        <li><strong>Fusionner</strong> - Pour un groupe: une seule copie est gardée et ajoutée à tous les albums où se trouvaient les doublons; les copies redondantes sont supprimées</li>
+                        <li><strong>Fusionner tout</strong> - Applique la fusion à tous les groupes, après confirmation</li>
+                        <li><strong>Nouvelle recherche</strong> - Relance l'analyse</li>
+                        </ul>
+                        <p>La détection utilise le <a href="#architecture">hash perceptuel</a> décrit plus bas.</p>
+                    </article>
+
+                    <article class="guide-article" id="eliminer-doublons">
+                        <h3>🗑️ Éliminer les doublons</h3>
+                        <p>Sur l'écran d'accueil, choisissez <strong>Éliminer les doublons</strong>, puis:</p>
+                        <ol>
+                        <li><strong>Source à analyser</strong> - Photothèque (toutes vos photos), Albums locaux (vos albums créés localement) ou Albums partagés (albums partagés iCloud)</li>
+                        <li><strong>Mode de suppression</strong> - <strong>Sans interruption</strong> supprime tous les doublons automatiquement; <strong>Groupe par groupe</strong> demande votre confirmation pour chaque groupe</li>
+                        </ol>
+                        <p>Pour chaque groupe, une seule photo est conservée et ajoutée à tous les albums où se trouvaient les doublons. À la fin, l'app indique les groupes traités, les photos supprimées et les albums mis à jour. macOS demande de confirmer les suppressions; les photos supprimées vont dans l'album Supprimés récemment de Photos.</p>
+                    </article>
+
+                    <article class="guide-article" id="synchronisation-auto">
+                        <h3>🔄 Synchronisation automatique</h3>
+                        <p>Sur l'écran d'accueil, choisissez <strong>Synchronisation automatique</strong>, puis cochez les <strong>albums à surveiller</strong> (boutons Tout sélectionner / Tout désélectionner).</p>
+                        <ul>
+                        <li><strong>Sync initiale</strong> - Copie tout de suite les photos des albums surveillés vers la bibliothèque locale, en évitant les doublons</li>
+                        <li><strong>Vérification toutes les 30 secondes</strong> - Les nouvelles photos des albums surveillés sont copiées automatiquement, sans doublons</li>
+                        <li><strong>Vérifier maintenant</strong> - Lance une vérification immédiate; l'heure de la dernière vérification est affichée</li>
+                        <li><strong>Événements</strong> et <strong>Logs</strong> - Historique de la synchronisation, avec un bouton Effacer</li>
+                        </ul>
+                        <p>La synchronisation fonctionne tant que l'app est ouverte.</p>
+                    </article>
+
+                    <article class="guide-article" id="architecture">
+                        <h3>🧩 Architecture</h3>
+                        <p><strong>Technologies utilisées</strong> - SwiftUI, PhotoKit, Swift Concurrency, macOS 13+</p>
+                        <p>
+                        L'application utilise le pattern <strong>MVVM</strong> (Model-View-ViewModel) avec SwiftUI
+                        et Swift Concurrency pour les opérations asynchrones.
+                        </p>
+                        <p><strong>Structure des fichiers</strong></p>
+                        <pre>// Structure du projet
+MyPhotos/
+├── MyPhotosApp.swift      // Point d'entrée
+├── ContentView.swift      // Vue principale + navigation
+├── HomeView.swift         // Écran d'accueil
+├── PhotosManager.swift    // ViewModel principal
+├── SharedAlbum.swift      // Modèle album partagé
+└── ProgressView.swift     // Vue de progression</pre>
+                        <p><strong>PhotosManager</strong></p>
+                        <p>
+                        Le <code>PhotosManager</code> est la classe centrale qui gère toutes les interactions avec
+                        la bibliothèque Photos. Elle est marquée <code>@MainActor</code> et <code>@Observable</code>
+                        pour garantir les mises à jour UI sur le thread principal.
+                        </p>
+                        <pre>@MainActor
+@Observable
+class PhotosManager {
+    var authorizationStatus: PHAuthorizationStatus
+    var sharedAlbums: [SharedAlbum] = []
+    var isCopying = false
+    var copyProgress: Double = 0
+
+    func copyAlbumsToLocal(albums: Set&lt;SharedAlbum&gt;) async { ... }
+    func startSyncListener(for albumIds: Set&lt;String&gt;) { ... }
+    private func isDuplicate(asset: PHAsset) async -&gt; Bool { ... }
+}</pre>
+                        <p><strong>Algorithme de hash perceptuel</strong></p>
+                        <p>Le hash perceptuel fonctionne ainsi :</p>
+                        <ol>
+                        <li>Redimensionne l'image en 256×256 pixels</li>
+                        <li>Échantillonne 16×16 = 256 points</li>
+                        <li>Convertit en niveaux de gris</li>
+                        <li>Compare chaque pixel à la moyenne</li>
+                        <li>Génère un hash binaire de 256 bits</li>
+                        </ol>
+                        <p>Deux images sont considérées identiques si leur distance de Hamming est ≤ 5%.</p>
+                    </article>
+
+                    <article class="guide-article" id="confidentialite">
+                        <h3>🔒 Confidentialité</h3>
+                        <p><strong>Toutes vos données restent sur votre Mac</strong></p>
+                        <p>MyPhotos est une application 100% locale. Aucune donnée n'est collectée, stockée ou transmise à des serveurs externes.</p>
+                        <p><strong>Ce que nous ne faisons PAS :</strong></p>
+                        <ul>
+                        <li>Nous ne collectons aucune information personnelle</li>
+                        <li>Nous n'avons pas accès à vos photos</li>
+                        <li>Nous n'utilisons aucun outil d'analyse</li>
+                        <li>Nous n'affichons aucune publicité</li>
+                        </ul>
+                    </article>
+
+                    <article class="guide-article" id="support">
+                        <h3>✉️ Support</h3>
+                        <p>Besoin d'aide, une suggestion ou un bogue à signaler? Écrivez-nous.</p>
+                        <ul>
+                        <li>💬 <strong>Assistance</strong> - <a href="mailto:support@josblais.com">support@josblais.com</a></li>
+                        <li>💡 <strong>Suggestions</strong> - <a href="mailto:feedback@josblais.com">feedback@josblais.com</a></li>
+                        <li>🐛 <strong>Signaler un bug</strong> - <a href="mailto:bugs@josblais.com">bugs@josblais.com</a></li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="section">
+            <div class="container">
+                <h2>Questions fréquentes</h2>
+
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>Comment fonctionne la détection des doublons ?</summary>
+                        <p>L'application utilise un algorithme de hash perceptuel qui analyse le contenu visuel de chaque image. Même si une photo a été compressée ou légèrement modifiée, elle sera détectée comme doublon si son apparence visuelle est similaire à plus de 95%.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Les photos originales sont-elles modifiées ?</summary>
+                        <p>Non, les photos des albums partagés ne sont jamais modifiées. L'application crée des copies locales dans votre bibliothèque Photos. Seule la suppression des doublons affecte votre bibliothèque locale.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Puis-je annuler une copie en cours ?</summary>
+                        <p>En mode "avec confirmation", vous pouvez arrêter la copie entre chaque album. Les photos déjà copiées resteront dans votre bibliothèque.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Que fait la synchronisation automatique ?</summary>
+                        <p>Elle surveille les albums sélectionnés toutes les 30 secondes et copie automatiquement les nouvelles photos vers votre bibliothèque locale, tout en évitant les doublons.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>L'application fonctionne-t-elle sur iOS ?</summary>
+                        <p>Actuellement, MyPhotos est conçu uniquement pour macOS. Une version iOS pourrait être développée dans le futur.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Mes données sont-elles envoyées quelque part ?</summary>
+                        <p>Non, l'application fonctionne entièrement en local. Vos photos ne quittent jamais votre Mac et aucune donnée n'est envoyée à des serveurs externes.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>MyPhotos - Gestion des albums partagés iCloud</p>
+            <p class="footer-links">
+                <a href="index.html">Français</a> |
+                <a href="en/index.html">English</a>
+            </p>
+        </div>
+    </footer>
 </body>
 </html>
