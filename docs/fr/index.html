@@ -388,30 +388,57 @@
             scroll-margin-top: 90px;
         }
 
-        /* Bandeau de la suite MyApps, au début de la page */
+        /* Bandeau de la suite MyApps, à la place du titre de la section des fonctionnalités */
         .suite-banner {
             display: flex;
             width: fit-content;
             max-width: 100%;
-            margin-left: auto;
-            margin-right: auto;
+            margin: 0 auto 32px;
             flex-wrap: wrap;
             justify-content: center;
             gap: 6px;
-            padding: 8px 18px;
-            margin-bottom: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 10px 22px;
+            border: 1px solid #e2e8f0;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.15);
-            color: rgba(255, 255, 255, 0.95);
-            font-size: 0.9rem;
+            background: #f7fafc;
+            color: #4a5568;
+            font-size: 1.05rem;
         }
 
         .suite-banner a {
-            color: white;
-            font-weight: 600;
+            color: #764ba2;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .suite-banner a:hover,
+        .suite-banner a:focus-visible {
             text-decoration: underline;
-            text-underline-offset: 3px;
+        }
+
+        /* Choix de langue dans la barre du haut (comme MyVehicule) */
+        .nav-lang {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .nav-lang a {
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .nav-lang a.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-lang span {
+            color: rgba(255, 255, 255, 0.4);
         }
 
         /* Cartes cliquables : elles mènent à l'article du guide correspondant */
@@ -492,19 +519,15 @@
                 <img src="../app-icon.jpg" alt="MyPhotos" class="logo-icon">
                 <span>MyPhotos</span>
             </a>
-            <div class="nav-links">
-                <a href="#fonctionnalites">Fonctionnalités</a>
-                <a href="#guide-fonctionnalites">Guide des fonctionnalités</a>
-                <a href="#guide">Guide</a>
-                <a href="#architecture">Architecture</a>
-                <a href="#faq">FAQ</a>
+            <div class="nav-lang">
+                <a href="../fr/" class="active">FR</a>
+                <span>|</span>
+                <a href="../en/">EN</a>
             </div>
-            <a href="../en/" class="lang-switch">🇬🇧 English</a>
         </div>
     </nav>
 
     <header>
-        <p class="suite-banner">MyPhotos fait partie de la suite <a href="https://josbine63.github.io/MyApps-docs/">MyApps</a></p>
         <img src="../app-icon.jpg" alt="MyPhotos" class="header-icon">
         <h1>MyPhotos</h1>
         <p class="tagline">Gérez vos albums partagés iCloud en toute simplicité</p>
@@ -540,7 +563,7 @@
 
         <!-- Features -->
         <section id="fonctionnalites">
-            <h2>Fonctionnalités</h2>
+            <p class="suite-banner">MyPhotos fait partie de la suite <a href="https://josbine63.github.io/MyApps-docs/">MyApps</a></p>
             <div class="features-grid">
                 <a class="feature-card blue" href="#copie">
                     <div class="icon">📥</div>
