@@ -388,34 +388,6 @@
             scroll-margin-top: 90px;
         }
 
-        /* Bandeau de la suite MyApps, à la place du titre de la section des fonctionnalités */
-        .suite-banner {
-            display: flex;
-            width: fit-content;
-            max-width: 100%;
-            margin: 0 auto 32px;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 6px;
-            padding: 10px 22px;
-            border: 1px solid #e2e8f0;
-            border-radius: 999px;
-            background: #f7fafc;
-            color: #4a5568;
-            font-size: 1.05rem;
-        }
-
-        .suite-banner a {
-            color: #764ba2;
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .suite-banner a:hover,
-        .suite-banner a:focus-visible {
-            text-decoration: underline;
-        }
-
         /* Choix de langue dans la barre du haut (comme MyVehicule) */
         .nav-lang {
             display: flex;
@@ -510,6 +482,45 @@
             from { box-shadow: 0 0 0 3px #764ba2; }
             to { box-shadow: none; }
         }
+
+        /* Bandeau de la suite MyApps, au centre de la barre du haut */
+        .nav-content {
+            position: relative;
+        }
+
+        .suite-banner {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            margin: 0;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .suite-banner a {
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .suite-banner a:hover,
+        .suite-banner a:focus-visible {
+            text-decoration: underline;
+        }
+
+        /* Petits écrans : le bandeau passe sur une deuxième ligne de la barre */
+        @media (max-width: 640px) {
+            .suite-banner {
+                position: static;
+                transform: none;
+                order: 3;
+                flex-basis: 100%;
+                text-align: center;
+                white-space: normal;
+                font-size: 0.85rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -519,6 +530,7 @@
                 <img src="../app-icon.jpg" alt="MyPhotos" class="logo-icon">
                 <span>MyPhotos</span>
             </a>
+            <p class="suite-banner">MyPhotos is part of the <a href="https://josbine63.github.io/MyApps-docs/">MyApps</a> suite</p>
             <div class="nav-lang">
                 <a href="../fr/">FR</a>
                 <span>|</span>
@@ -563,7 +575,7 @@
 
         <!-- Features -->
         <section id="features">
-            <p class="suite-banner">MyPhotos is part of the <a href="https://josbine63.github.io/MyApps-docs/">MyApps</a> suite</p>
+            <h2>Features</h2>
             <div class="features-grid">
                 <a class="feature-card blue" href="#copy">
                     <div class="icon">📥</div>
